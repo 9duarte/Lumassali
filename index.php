@@ -221,6 +221,16 @@
                 if (texto !== undefined) n.textContent = texto;
                 return n;
             }
+
+            function mostrarErro() {
+                const erro = el('div', 'ac-empty ac-error');
+                erro.setAttribute('role', 'alert');
+                const icon = el('div', 'ac-empty-icon ac-error-icon');
+                icon.innerHTML = '<svg width="80" height="80" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24"></circle><path d="M32 18v18M32 45h.01"></path></svg>';
+                erro.append(icon);
+                erro.append(el('div', 'ac-empty-text', 'Ocorreu um erro ao carregar os horários dos autocarros'));
+                grid.replaceChildren(erro);
+            }
             
             function atualizarRelogio() {
                 const agora = new Date();
@@ -233,6 +243,7 @@
             async function atualizarAutocarros() {
                 try {
                     const r = await fetch(ENDPOINT, { cache: 'no-store' });
+                    if (!r.ok) throw new Error('Erro na resposta da API: ' + r.status);
                     const d = await r.json();
                     grid.replaceChildren();
                 
@@ -245,7 +256,7 @@
                             vazio.append(el('div', 'ac-empty-text', 'Não há autocarros previstos nas próximas horas'));
                             grid.append(vazio);
                         } else {
-                            grid.append(el('p', null, 'Informação indisponível de momento'));
+                            mostrarErro();
                         }
                         return;
                     }
@@ -288,8 +299,7 @@
                         grid.append(el('p', null, '(informação possivelmente desatualizada)'));
                     }
                 } catch (e) {
-                    grid.replaceChildren();
-                    grid.append(el('p', null, 'Informação indisponível de momento'));
+                    mostrarErro();
                 }
             }
             
