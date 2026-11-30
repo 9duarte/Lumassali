@@ -207,7 +207,7 @@
 
         (function () {
             const CORES = ['#3b9dff', '#22c55e', '#f97316', '#a855f7'];
-            const ENDPOINT = 'proximos_autocarros.php?test=falha';
+            const ENDPOINT = 'proximos_autocarros.php';
             const REFRESH_DATA_MS = 30000;
             
             const grid = document.getElementById('autocarros-grid');
