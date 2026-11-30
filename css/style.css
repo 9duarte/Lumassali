@@ -153,8 +153,24 @@ body { display: flex; flex-direction: column; min-height: 0; box-sizing: border-
 }
 
 .ac-footer {
-    display: flex; justify-content: space-between; color: #8b93a7;
-    font-size: .9rem; padding-top: 1.2rem; margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #8b93a7;
+    font-size: .9rem;
+    padding-top: 1.2rem;
+    margin-top: auto;
+}
+
+.ac-footer a {
+    color: #38BDF8;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.ac-footer a:hover {
+    color: #7dd3fc;
+    text-decoration: underline;
 }
 .ac-dot {
     display: inline-block; width: .5rem; height: .5rem; border-radius: 50%;
