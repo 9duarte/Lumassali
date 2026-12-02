@@ -170,7 +170,7 @@
                 <span><span class="ac-dot"></span> Dados em tempo real · QMob</span>
 
                 <span>Desenvolvido por
-                    <a href="https://9duarte.dev" target="_blank" rel="noopener noreferrer">
+                    <a href="https://9duarte.dev?utm_source=lumassali" target="_blank" rel="noopener">
                         9duarte.dev
                     </a>
                 </span>
